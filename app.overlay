@@ -1,0 +1,8 @@
+&reserved_partition_0 {
+    reg = <0x00000000 0x00001000>;
+    label = "MBR";
+};
+
+&code_partition {
+    reg = <0x00001000 0x000eb000>;
+};
