@@ -6,3 +6,9 @@
 &code_partition {
     reg = <0x00001000 0x000eb000>;
 };
+
+/ {
+    buttons {
+        compatible = "gpio-keys";
+    };
+};
