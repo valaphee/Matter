@@ -1,14 +1,33 @@
-&reserved_partition_0 {
-    reg = <0x00000000 0x00001000>;
-    label = "MBR";
+/ {
+    buttons {
+        compatible = "gpio-keys";
+    };
+
+    zephyr,user {
+        io-channels = <&adc 0>;
+    };
+};
+
+&adc {
+    #address-cells = <1>;
+    #size-cells = <0>;
+    status = "okay";
+
+    channel@0 {
+        reg = <0>;
+        zephyr,acquisition-time = <ADC_ACQ_TIME_DEFAULT>;
+        zephyr,gain = "ADC_GAIN_1_2";
+        zephyr,input-positive = <NRF_SAADC_VDDHDIV5>;
+        zephyr,reference = "ADC_REF_INTERNAL";
+        zephyr,resolution = <12>;
+    };
 };
 
 &code_partition {
     reg = <0x00001000 0x000eb000>;
 };
 
-/ {
-    buttons {
-        compatible = "gpio-keys";
-    };
+&reserved_partition_0 {
+    label = "MBR";
+    reg = <0x00000000 0x00001000>;
 };
