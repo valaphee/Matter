@@ -29,7 +29,7 @@ static void update(chip::System::Layer *layer, void *) {
   if (adc_raw_to_millivolts_dt(&bat, &mv))
     return;
 
-  chip::app::Clusters::PowerSource::Attributes::BatVoltage::Set(0, mv);
+  chip::app::Clusters::PowerSource::Attributes::BatVoltage::Set(1, mv);
 }
 
 void bat_update() {
