@@ -5,6 +5,10 @@
 #include "bat.h"
 #endif
 
+#ifdef CONFIG_APP_LHB
+#include "lhb.h"
+#endif
+
 int main() {
 #ifdef CONFIG_APP_BAT
   if (bat_init())
@@ -21,6 +25,10 @@ int main() {
   bat_update();
 #endif
 
-  while (true)
+#ifdef CONFIG_APP_LHB
+  lhb_init();
+#endif
+
+while (true)
     Nrf::DispatchNextTask();
 }
