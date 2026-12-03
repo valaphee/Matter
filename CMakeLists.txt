@@ -18,4 +18,6 @@ target_include_directories(app PRIVATE
 
 target_sources(app PRIVATE src/main.cpp)
 
+target_sources_ifdef(CONFIG_APP_BAT app PRIVATE src/bat.cpp)
+
 ncs_configure_data_model()
