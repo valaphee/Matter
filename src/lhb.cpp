@@ -90,7 +90,7 @@ void MatterPostAttributeChangeCallback(
   if (connection)
     return;
 
-  if (path.mEndpointId == 0 ||
+  if (path.mEndpointId != 1 ||
       path.mClusterId != chip::app::Clusters::OnOff::Id ||
       path.mAttributeId != chip::app::Clusters::OnOff::Attributes::OnOff::Id)
     return;
