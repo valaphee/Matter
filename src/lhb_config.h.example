@@ -1,0 +1,4 @@
+#include <zephyr/bluetooth/bluetooth.h>
+
+static constexpr bt_addr_le_t addr[] = {
+};

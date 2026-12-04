@@ -9,10 +9,10 @@
 #include <zephyr/bluetooth/gatt.h>
 #include <zephyr/bluetooth/hci.h>
 
+#include "lhb_config.h"
+
 static bt_uuid_128 uuid = BT_UUID_INIT_128(
     BT_UUID_128_ENCODE(0x00001525, 0x1212, 0xefde, 0x1523, 0x785feabcd124ULL));
-
-static constexpr bt_addr_le_t addr[] = {};
 
 static bt_conn *connection;
 static size_t index = ARRAY_SIZE(addr);
