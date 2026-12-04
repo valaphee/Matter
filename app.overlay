@@ -27,6 +27,15 @@
     reg = <0x00001000 0x000eb000>;
 };
 
+&i2c0 {
+    status = "okay";
+
+    bme280: bme280@76 {
+        compatible = "bosch,bme280";
+        reg = <0x76>;
+    };
+};
+
 &reserved_partition_0 {
     label = "MBR";
     reg = <0x00000000 0x00001000>;

@@ -2,8 +2,10 @@ mainmenu "Matter"
 
 config APP_BAT
     bool "Battery monitoring"
-    default n
     select ADC
+
+config APP_THM
+    bool "Thermostat"
 
 source "$(ZEPHYR_CONNECTEDHOMEIP_MODULE_DIR)/config/nrfconnect/chip-module/Kconfig.features"
 source "$(ZEPHYR_CONNECTEDHOMEIP_MODULE_DIR)/config/nrfconnect/chip-module/Kconfig.defaults"

@@ -5,9 +5,18 @@
 #include "bat.h"
 #endif
 
+#ifdef CONFIG_APP_THM
+#include "thm.h"
+#endif
+
 int main() {
 #ifdef CONFIG_APP_BAT
   if (bat_init())
+    return -1;
+#endif
+
+#ifdef CONFIG_APP_THM
+  if (thm_init())
     return -1;
 #endif
 
@@ -19,6 +28,10 @@ int main() {
 
 #ifdef CONFIG_APP_BAT
   bat_update();
+#endif
+
+#ifdef CONFIG_APP_THM
+  thm_update();
 #endif
 
   while (true)
