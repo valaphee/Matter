@@ -1,6 +1,6 @@
 /build
 
-/src/default_zap/zap-generated/
-/src/default_zap/*.matter
+/src/zap/zap-generated/
+/src/zap/*.matter
 
 .cache
