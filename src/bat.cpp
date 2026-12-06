@@ -14,8 +14,8 @@ int bat_init() {
   return adc_channel_setup_dt(&bat);
 }
 
-static void _bat_update(chip::System::Layer *layer, void *) {
-  layer->StartTimer(chip::System::Clock::Seconds32(30), _bat_update, nullptr);
+static void update(chip::System::Layer *layer, void *) {
+  layer->StartTimer(chip::System::Clock::Seconds32(30), update, nullptr);
 
   int16_t raw;
   adc_sequence seq{};
@@ -33,7 +33,6 @@ static void _bat_update(chip::System::Layer *layer, void *) {
 }
 
 void bat_update() {
-  chip::DeviceLayer::PlatformMgr().ScheduleWork([](intptr_t) {
-    _bat_update(&chip::DeviceLayer::SystemLayer(), nullptr);
-  });
+  chip::DeviceLayer::PlatformMgr().ScheduleWork(
+      [](intptr_t) { update(&chip::DeviceLayer::SystemLayer(), nullptr); });
 }

@@ -5,6 +5,7 @@
 
     zephyr,user {
         io-channels = <&adc 0>;
+        relay-gpios = <&gpio0 17 GPIO_ACTIVE_HIGH>;
     };
 };
 
@@ -30,7 +31,7 @@
 &i2c0 {
     status = "okay";
 
-    bme280: bme280@76 {
+    bmp280: bmp280@76 {
         compatible = "bosch,bme280";
         reg = <0x76>;
     };
